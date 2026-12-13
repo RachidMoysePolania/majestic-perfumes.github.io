@@ -149,12 +149,26 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       font-size: 0.88rem;
       color: var(--muted);
       flex-wrap: wrap;
       gap: 8px;
     }
+    .cat-notice {
+      display: none;
+      background: var(--gold-soft);
+      border: 1px solid rgba(184, 146, 74, 0.45);
+      border-left: 4px solid var(--gold);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+    .cat-notice.visible { display: block; }
+    .cat-notice strong { color: var(--gold-dark); }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
@@ -406,10 +420,13 @@
     }
     footer {
       text-align: center;
-      padding: 24px 16px 40px;
+      padding: 22px 16px 40px;
       color: var(--muted);
       font-size: 0.82rem;
       border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
     @media (max-width: 720px) {
       header { padding: 18px 14px 16px; }
@@ -435,7 +452,8 @@
       }
 
       main { padding: 12px 10px 84px; }
-      .results-bar { font-size: 0.78rem; margin-bottom: 12px; }
+      .results-bar { font-size: 0.78rem; margin-bottom: 10px; }
+      .cat-notice { font-size: 0.78rem; padding: 9px 11px; margin-bottom: 12px; }
       .grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
@@ -526,8 +544,8 @@
   <main>
     <div class="results-bar">
       <span id="resultsInfo">Cargando referencias disponibles...</span>
-      <span id="sourceBadge"></span>
     </div>
+    <div class="cat-notice" id="catNotice"></div>
     <div class="grid" id="grid"></div>
     <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
       <button class="btn-more" id="loadMoreBtn">Mostrar más perfumes</button>
@@ -554,7 +572,8 @@
   </div>
 
   <footer>
-    Precios en pesos colombianos (COP). Precios mayoristas válidos para compras por volumen comercial.
+    <div>Precios en pesos colombianos (COP). Precios mayoristas válidos para compras por volumen comercial.</div>
+    <div><strong>Nota:</strong> Los <strong>Ilegales</strong> son perfumes inspirados en las fragancias originales en presentaciones de <strong>100 ml o 125 ml</strong>. Los <strong>Roll-On</strong> son extractos de <strong>10 ml</strong> de los perfumes originales.</div>
   </footer>
 
   <script>
@@ -582,6 +601,11 @@
       "Ilegales",
       "Roll-On"
     ];
+
+    const CATEGORY_NOTICES = {
+      "Ilegales": "<strong>Ilegales:</strong> Perfumes inspirados en las fragancias originales. Todas las referencias vienen en presentación de <strong>100 ml o 125 ml</strong>.",
+      "Roll-On": "<strong>Roll-On:</strong> Extractos de <strong>10 ml</strong> de los perfumes originales."
+    };
 
     const FALLBACK_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
@@ -673,8 +697,23 @@
       });
     }
 
+    function updateCategoryNotice() {
+      const box = document.getElementById("catNotice");
+      const brand = document.getElementById("brandSelect").value.toUpperCase();
+      let notice = CATEGORY_NOTICES[activeCategory] || "";
+      if (!notice && brand.includes("ILEGAL")) notice = CATEGORY_NOTICES["Ilegales"];
+      if (!notice && brand.includes("ROLL-ON")) notice = CATEGORY_NOTICES["Roll-On"];
+
+      if (notice) {
+        box.innerHTML = notice;
+        box.classList.add("visible");
+      } else {
+        box.innerHTML = "";
+        box.classList.remove("visible");
+      }
+    }
+
     async function loadCatalog() {
-      let sourceLabel = "Catálogo en vivo";
       if (CONFIG.GOOGLE_SHEET_CSV_URL) {
         try {
           const url = CONFIG.GOOGLE_SHEET_CSV_URL + (CONFIG.GOOGLE_SHEET_CSV_URL.includes("?") ? "&" : "?") + "t=" + Date.now();
@@ -682,10 +721,7 @@
           if (!res.ok) throw new Error("HTTP " + res.status);
           const csvText = await res.text();
           const parsed = parseCSV(csvText);
-          if (parsed.length > 0) {
-            allProducts = parsed;
-            sourceLabel = "Sincronizado en vivo con Google Sheets";
-          }
+          if (parsed.length > 0) allProducts = parsed;
         } catch (err) {
           console.warn("Error leyendo Google Sheet, usando respaldo local:", err);
         }
@@ -699,7 +735,6 @@
           precio_mayor: parsePrice(p.precio_mayor),
           precio_detal: parsePrice(p.precio_detal)
         }));
-        sourceLabel = CONFIG.GOOGLE_SHEET_CSV_URL ? "Respaldo local" : "Catálogo base (conecta tu Google Sheet para sync diario)";
       }
 
       renderCategoryButtons();
@@ -716,7 +751,6 @@
       document.getElementById("statCount").textContent = `${allProducts.length.toLocaleString("es-CO")} referencias disponibles`;
       const lastDate = allProducts.map(p => p.actualizado).filter(Boolean).sort().pop() || "";
       if (lastDate) document.getElementById("statUpdated").textContent = `Corte: ${lastDate}`;
-      document.getElementById("sourceBadge").textContent = sourceLabel;
 
       applyFilters();
     }
@@ -725,6 +759,8 @@
       const q = stripAccents(document.getElementById("searchInput").value.trim());
       const brand = document.getElementById("brandSelect").value;
       const sort = document.getElementById("sortSelect").value;
+
+      updateCategoryNotice();
 
       filtered = allProducts.filter(p => {
         if (activeCategory && p.categoria !== activeCategory) return false;
