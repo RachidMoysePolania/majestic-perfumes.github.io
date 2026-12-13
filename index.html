@@ -1,0 +1,747 @@
+CONFIG<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Winterfell Perfumería — Catálogo Oficial</title>
+  <meta name="description" content="Catálogo oficial de perfumería árabe, de diseñador, nicho y testers con precios actualizados al mayor y al detal." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --ink: #14161a;
+      --muted: #666c77;
+      --border: #e8e5dd;
+      --gold: #b8924a;
+      --gold-dark: #937032;
+      --gold-soft: #f6f0e4;
+      --dark: #121418;
+      --wa: #1f8a4c;
+      --wa-hover: #17703c;
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(18, 20, 24, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      background: linear-gradient(135deg, #101216 0%, #1d2129 100%);
+      color: #fff;
+      padding: 28px 20px 24px;
+      border-bottom: 2px solid var(--gold);
+    }
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-block h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #fff;
+    }
+    .brand-block h1 span { color: var(--gold); }
+    .brand-block p {
+      color: #c5c9d1;
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+    .header-stats {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(184, 146, 74, 0.4);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      color: #f3ead7;
+      white-space: nowrap;
+    }
+    .controls-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 249, 246, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+    .controls {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .search-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 10px;
+    }
+    .search-input, .select-input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.93rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .search-input:focus, .select-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(184, 146, 74, 0.15);
+    }
+    .cats-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .cats-row::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s;
+    }
+    .cat-btn:hover { border-color: var(--gold); }
+    .cat-btn.active {
+      background: var(--dark);
+      color: #fff;
+      border-color: var(--dark);
+    }
+    main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 20px 90px;
+    }
+    .results-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(18, 20, 24, 0.1);
+    }
+    .img-box {
+      background: #fff;
+      height: 195px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      border-bottom: 1px solid #f2efe8;
+      position: relative;
+    }
+    .img-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .cat-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+    .brand-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--gold-dark);
+      text-transform: uppercase;
+    }
+    .prod-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+      min-height: 2.6em;
+    }
+    .prices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .price-col {
+      background: #faf9f6;
+      border-radius: 8px;
+      padding: 7px 8px;
+      text-align: center;
+    }
+    .price-col.detal { background: var(--gold-soft); }
+    .price-label {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .price-val {
+      display: block;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .btn-wa, .btn-add {
+      border: none;
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      transition: background 0.18s;
+    }
+    .btn-wa {
+      background: var(--wa);
+      color: #fff;
+    }
+    .btn-wa:hover { background: var(--wa-hover); }
+    .btn-add {
+      background: var(--dark);
+      color: #fff;
+      padding: 9px 12px;
+    }
+    .btn-add:hover { background: #2a2f3a; }
+    .load-more-wrap {
+      text-align: center;
+      margin-top: 28px;
+    }
+    .btn-more {
+      background: var(--dark);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-more:hover { background: var(--gold-dark); }
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+    }
+    /* Floating quote bar */
+    .cart-fab {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 50;
+      background: var(--dark);
+      color: #fff;
+      border: 2px solid var(--gold);
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+    .cart-fab.visible { display: inline-flex; }
+    .cart-badge {
+      background: var(--gold);
+      color: #111;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 18, 22, 0.55);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      width: 100%;
+      max-width: 500px;
+      max-height: 82vh;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+    }
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-body {
+      padding: 14px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f0ede6;
+      font-size: 0.86rem;
+    }
+    .cart-remove {
+      background: none;
+      border: none;
+      color: #b53d3d;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 4px 8px;
+    }
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    footer {
+      text-align: center;
+      padding: 24px 16px 40px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 720px) {
+      .search-row { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .img-box { height: 145px; padding: 10px; }
+      .card-body { padding: 10px; }
+      .prod-title { font-size: 0.82rem; }
+      .price-val { font-size: 0.86rem; }
+      .btn-wa, .btn-add { font-size: 0.76rem; padding: 8px 6px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand-block">
+        <h1>Winterfell <span>Perfumería</span></h1>
+        <p>Perfumería Árabe, Diseñador, Casas Nicho y Testers · Envíos nacionales</p>
+      </div>
+      <div class="header-stats">
+        <span class="stat-pill" id="statCount">Cargando catálogo...</span>
+        <span class="stat-pill" id="statUpdated">Actualizado hoy</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="controls-wrap">
+    <div class="controls">
+      <div class="search-row">
+        <input id="searchInput" class="search-input" type="search" placeholder="Buscar por perfume o casa (ej. Khamrah, Valentino, Hawas, Mancera)..." />
+        <select id="brandSelect" class="select-input">
+          <option value="">Todas las casas</option>
+        </select>
+        <select id="sortSelect" class="select-input">
+          <option value="default">Orden de catálogo</option>
+          <option value="price-asc">Precio detal: menor a mayor</option>
+          <option value="price-desc">Precio detal: mayor a menor</option>
+          <option value="name-asc">Nombre: A - Z</option>
+        </select>
+      </div>
+      <div class="cats-row" id="catsRow">
+        <button class="cat-btn active" data-cat="">Todos</button>
+        <button class="cat-btn" data-cat="Árabe & Oriental">Árabe &amp; Oriental</button>
+        <button class="cat-btn" data-cat="Diseñador">Diseñador</button>
+        <button class="cat-btn" data-cat="Casas Nicho">Casas Nicho</button>
+        <button class="cat-btn" data-cat="Estuches & Testers">Estuches &amp; Testers</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <div class="results-bar">
+      <span id="resultsInfo">Cargando referencias disponibles...</span>
+      <span id="sourceBadge"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
+      <button class="btn-more" id="loadMoreBtn">Mostrar más perfumes</button>
+    </div>
+  </main>
+
+  <button class="cart-fab" id="cartFab">
+    <span>Mi pedido</span>
+    <span class="cart-badge" id="cartBadge">0</span>
+  </button>
+
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal">
+      <div class="modal-header">
+        <strong>Resumen de pedido</strong>
+        <button class="cart-remove" id="closeModal" style="color:#333;">✕</button>
+      </div>
+      <div class="modal-body" id="cartList"></div>
+      <div class="modal-footer">
+        <div id="cartTotals" style="font-size:0.88rem;color:#444;"></div>
+        <a id="cartSendWa" class="btn-wa" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Precios en pesos colombianos (COP). Precios mayoristas válidos para compras por volumen comercial.
+  </footer>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN PRINCIPAL (edita estos valores antes de subir a GitHub)
+    // =========================================================================
+    const CONFIG = {
+      // Número de WhatsApp con indicativo de Colombia (57 + 10 dígitos, sin + ni espacios)
+      WHATSAPP_NUMBER: "573144351189",
+
+      // Pega aquí el enlace CSV publicado de tu Google Sheet "Catalogo_Web_Perfumes"
+      // (En Google Sheets: Archivo -> Compartir -> Publicar en la web -> Valores separados por comas .csv)
+      GOOGLE_SHEET_CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vR6QtBqaV4S_VE4C7E4UVtoc6jghvhfOVnZ1BfIi8CrfiFE8O--Ao4zy43YAZQ0sq2VTPNBqdufpEgR/pub?output=csv",
+
+      // Archivo local de respaldo incluido en el repositorio
+      FALLBACK_JSON_URL: "./catalogo_data.json",
+      IMAGES_DIR: "./images/",
+      PAGE_SIZE: 48
+    };
+
+    const FALLBACK_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+        <rect width="160" height="160" fill="#faf9f6"/>
+        <rect x="65" y="24" width="30" height="16" rx="3" fill="#b8924a"/>
+        <rect x="72" y="40" width="16" height="10" fill="#d8c398"/>
+        <rect x="46" y="50" width="68" height="86" rx="10" fill="#1d2129" stroke="#b8924a" stroke-width="2"/>
+        <rect x="56" y="74" width="48" height="36" rx="4" fill="#faf9f6"/>
+        <text x="80" y="96" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#14161a">EDP</text>
+      </svg>`
+    );
+
+    let allProducts = [];
+    let filtered = [];
+    let renderedCount = 0;
+    let activeCategory = "";
+    let cart = [];
+
+    const fmtCOP = (n) => "$" + Number(n || 0).toLocaleString("es-CO");
+    const stripAccents = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], cur = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') { cur += '"'; i++; }
+          else if (ch === '"') { inQuotes = false; }
+          else { cur += ch; }
+        } else {
+          if (ch === '"') { inQuotes = true; }
+          else if (ch === ',') { row.push(cur); cur = ""; }
+          else if (ch === '\n' || ch === '\r') {
+            if (ch === '\r' && next === '\n') i++;
+            row.push(cur);
+            if (row.some(c => c.trim() !== "")) rows.push(row);
+            row = []; cur = "";
+          } else { cur += ch; }
+        }
+      }
+      if (cur !== "" || row.length) {
+        row.push(cur);
+        if (row.some(c => c.trim() !== "")) rows.push(row);
+      }
+      if (rows.length < 2) return [];
+      const headers = rows[0].map(h => h.trim().toLowerCase());
+      return rows.slice(1).map(r => {
+        const obj = {};
+        headers.forEach((h, idx) => obj[h] = (r[idx] || "").trim());
+        return {
+          categoria: obj.categoria || "Diseñador",
+          casa: obj.casa || "",
+          nombre: obj.nombre || "",
+          precio_mayor: Number(String(obj.precio_mayor || "0").replace(/[^\d]/g, "")),
+          precio_detal: Number(String(obj.precio_detal || "0").replace(/[^\d]/g, "")),
+          estado: obj.estado || "Disponible",
+          imagen: obj.imagen || "",
+          actualizado: obj.actualizado || ""
+        };
+      }).filter(p => p.nombre && p.estado.toLowerCase() === "disponible");
+    }
+
+    async function loadCatalog() {
+      let sourceLabel = "Catálogo en vivo";
+      if (CONFIG.GOOGLE_SHEET_CSV_URL) {
+        try {
+          const url = CONFIG.GOOGLE_SHEET_CSV_URL + (CONFIG.GOOGLE_SHEET_CSV_URL.includes("?") ? "&" : "?") + "t=" + Date.now();
+          const res = await fetch(url);
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const csvText = await res.text();
+          const parsed = parseCSV(csvText);
+          if (parsed.length > 0) {
+            allProducts = parsed;
+            sourceLabel = "Sincronizado en vivo con Google Sheets";
+          }
+        } catch (err) {
+          console.warn("Error leyendo Google Sheet, usando respaldo local:", err);
+        }
+      }
+
+      if (allProducts.length === 0) {
+        const res = await fetch(CONFIG.FALLBACK_JSON_URL);
+        allProducts = await res.json();
+        sourceLabel = CONFIG.GOOGLE_SHEET_CSV_URL ? "Respaldo local" : "Catálogo base (conecta tu Google Sheet para sync diario)";
+      }
+
+      const brands = [...new Set(allProducts.map(p => p.casa))].sort((a, b) => a.localeCompare(b));
+      const brandSelect = document.getElementById("brandSelect");
+      brands.forEach(b => {
+        const opt = document.createElement("option");
+        opt.value = b;
+        opt.textContent = b;
+        brandSelect.appendChild(opt);
+      });
+
+      document.getElementById("statCount").textContent = `${allProducts.length.toLocaleString("es-CO")} referencias disponibles`;
+      const lastDate = allProducts[0]?.actualizado || "";
+      if (lastDate) document.getElementById("statUpdated").textContent = `Corte: ${lastDate}`;
+      document.getElementById("sourceBadge").textContent = sourceLabel;
+
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const q = stripAccents(document.getElementById("searchInput").value.trim());
+      const brand = document.getElementById("brandSelect").value;
+      const sort = document.getElementById("sortSelect").value;
+
+      filtered = allProducts.filter(p => {
+        if (activeCategory && p.categoria !== activeCategory) return false;
+        if (brand && p.casa !== brand) return false;
+        if (q) {
+          const hay = stripAccents(p.nombre + " " + p.casa + " " + p.categoria);
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (sort === "price-asc") filtered.sort((a, b) => a.precio_detal - b.precio_detal);
+      else if (sort === "price-desc") filtered.sort((a, b) => b.precio_detal - a.precio_detal);
+      else if (sort === "name-asc") filtered.sort((a, b) => a.nombre.localeCompare(b.nombre));
+
+      renderedCount = 0;
+      document.getElementById("grid").innerHTML = "";
+      document.getElementById("resultsInfo").textContent = `Mostrando ${filtered.length.toLocaleString("es-CO")} de ${allProducts.length.toLocaleString("es-CO")} perfumes`;
+      renderMore();
+    }
+
+    function waLinkForProduct(p) {
+      const msg = `Hola, me interesa el perfume *${p.nombre}* (${p.casa}).\n• Detal: ${fmtCOP(p.precio_detal)}\n• Mayor: ${fmtCOP(p.precio_mayor)}\n¿Lo tienes disponible?`;
+      return `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function renderMore() {
+      const grid = document.getElementById("grid");
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No encontramos perfumes con esos filtros. Prueba con otro nombre o casa.</div>`;
+        document.getElementById("loadMoreWrap").style.display = "none";
+        return;
+      }
+
+      const slice = filtered.slice(renderedCount, renderedCount + CONFIG.PAGE_SIZE);
+      const frag = document.createDocumentFragment();
+
+      slice.forEach(p => {
+        const card = document.createElement("article");
+        card.className = "card";
+        const imgSrc = p.imagen ? `${CONFIG.IMAGES_DIR}${p.imagen}` : FALLBACK_SVG;
+
+        card.innerHTML = `
+          <div class="img-box">
+            <span class="cat-tag">${p.categoria}</span>
+            <img src="${imgSrc}" alt="${p.nombre.replace(/"/g, '&quot;')}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_SVG}'" />
+          </div>
+          <div class="card-body">
+            <div class="brand-label">${p.casa}</div>
+            <div class="prod-title">${p.nombre}</div>
+            <div class="prices">
+              <div class="price-col">
+                <span class="price-label">Mayor</span>
+                <span class="price-val">${fmtCOP(p.precio_mayor)}</span>
+              </div>
+              <div class="price-col detal">
+                <span class="price-label">Detal</span>
+                <span class="price-val">${fmtCOP(p.precio_detal)}</span>
+              </div>
+            </div>
+            <div class="card-actions">
+              <a class="btn-wa" href="${waLinkForProduct(p)}" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+              <button class="btn-add" type="button" title="Agregar a lista de cotización">+ Lista</button>
+            </div>
+          </div>
+        `;
+        card.querySelector(".btn-add").addEventListener("click", () => addToCart(p));
+        frag.appendChild(card);
+      });
+
+      grid.appendChild(frag);
+      renderedCount += slice.length;
+      document.getElementById("loadMoreWrap").style.display = renderedCount < filtered.length ? "block" : "none";
+    }
+
+    function addToCart(p) {
+      cart.push(p);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const fab = document.getElementById("cartFab");
+      document.getElementById("cartBadge").textContent = cart.length;
+      fab.classList.toggle("visible", cart.length > 0);
+
+      const list = document.getElementById("cartList");
+      list.innerHTML = "";
+      let sumDetal = 0, sumMayor = 0;
+      cart.forEach((p, idx) => {
+        sumDetal += p.precio_detal;
+        sumMayor += p.precio_mayor;
+        const row = document.createElement("div");
+        row.className = "cart-item";
+        row.innerHTML = `
+          <div>
+            <strong>${p.nombre}</strong><br/>
+            <span style="color:#666;font-size:0.78rem;">${p.casa} · Mayor ${fmtCOP(p.precio_mayor)} | Detal ${fmtCOP(p.precio_detal)}</span>
+          </div>
+          <button class="cart-remove" type="button">✕</button>
+        `;
+        row.querySelector("button").addEventListener("click", () => {
+          cart.splice(idx, 1);
+          updateCartUI();
+          if (cart.length === 0) document.getElementById("cartModal").classList.remove("open");
+        });
+        list.appendChild(row);
+      });
+
+      document.getElementById("cartTotals").innerHTML = `Total estimado (${cart.length} und): <strong>Detal ${fmtCOP(sumDetal)}</strong> · Mayor ${fmtCOP(sumMayor)}`;
+      const lines = cart.map((p, i) => `${i + 1}. *${p.nombre}* (${p.casa}) — Detal: ${fmtCOP(p.precio_detal)} | Mayor: ${fmtCOP(p.precio_mayor)}`);
+      const msg = `Hola, quiero cotizar/pedir estos perfumes:\n\n${lines.join("\n")}\n\nTotal Detal: ${fmtCOP(sumDetal)} | Total Mayor: ${fmtCOP(sumMayor)}`;
+      document.getElementById("cartSendWa").href = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+
+    document.getElementById("searchInput").addEventListener("input", applyFilters);
+    document.getElementById("brandSelect").addEventListener("change", applyFilters);
+    document.getElementById("sortSelect").addEventListener("change", applyFilters);
+    document.getElementById("loadMoreBtn").addEventListener("click", renderMore);
+
+    document.getElementById("catsRow").addEventListener("click", (e) => {
+      const btn = e.target.closest(".cat-btn");
+      if (!btn) return;
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCategory = btn.dataset.cat;
+      applyFilters();
+    });
+
+    document.getElementById("cartFab").addEventListener("click", () => {
+      document.getElementById("cartModal").classList.add("open");
+    });
+    document.getElementById("closeModal").addEventListener("click", () => {
+      document.getElementById("cartModal").classList.remove("open");
+    });
+    document.getElementById("cartModal").addEventListener("click", (e) => {
+      if (e.target.id === "cartModal") e.target.classList.remove("open");
+    });
+
+    loadCatalog();
+  </script>
+</body>
+</html>
